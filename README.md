@@ -4,14 +4,24 @@
 
 O **FazCartaz** é uma ferramenta web simples para quem precisa criar um cartaz bonito em poucos cliques, sem depender de editores complexos.
 
+## 🌐 Demonstração
+
+Acesse: **https://alexsantossp71.github.io/fazcartaz/**
+
 ## ✨ Funcionalidades do MVP
 
-- ✅ 4 modelos iniciais:
+- ✅ 9 modelos iniciais:
   - Promoção de Mercado
+  - Oferta da Semana
+  - Produto para WhatsApp
   - Evento / Aniversário
+  - Festa Junina
+  - Culto / Encontro
   - Aviso / Comunicado
+  - Aviso Escolar
   - Card para Rede Social
 - ✅ Edição de título, descrição, selo/data, preço/chamada e rodapé
+- ✅ Textos rápidos para preencher cartazes em poucos cliques
 - ✅ Escolha de cores de fundo, destaque e texto
 - ✅ Upload opcional de imagem
 - ✅ Prévia em tempo real

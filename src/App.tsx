@@ -7,7 +7,7 @@ import { usePosterState } from './hooks/usePosterState';
 import { exportPosterAsPng } from './utils/exportPoster';
 
 function App() {
-  const { poster, selectedTemplate, updatePoster, applyTemplate, resetPoster } = usePosterState();
+  const { poster, selectedTemplate, updatePoster, applyTemplate, applyQuickExample, resetPoster } = usePosterState();
   const [isExporting, setIsExporting] = useState(false);
   const format = getFormat(poster.formatId);
 
@@ -42,7 +42,12 @@ function App() {
       <section className="workspace" id="editor">
         <div className="workspace__controls">
           <TemplatePicker selectedTemplateId={poster.templateId} onSelect={applyTemplate} />
-          <EditorPanel poster={poster} onChange={updatePoster} onReset={resetPoster} />
+          <EditorPanel
+            poster={poster}
+            onChange={updatePoster}
+            onApplyExample={applyQuickExample}
+            onReset={resetPoster}
+          />
         </div>
 
         <aside className="workspace__preview">

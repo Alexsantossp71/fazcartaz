@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { createDefaultPosterState, getTemplate } from '../data/templates';
+import { createDefaultPosterState, getQuickExample, getTemplate } from '../data/templates';
 import type { PosterState } from '../types/poster';
 
 const STORAGE_KEY = 'fazcartaz.poster.v1';
@@ -35,6 +35,14 @@ export function usePosterState() {
     }));
   };
 
+  const applyQuickExample = (exampleId: string) => {
+    const example = getQuickExample(exampleId);
+    setPoster((current) => ({
+      ...current,
+      ...example.values,
+    }));
+  };
+
   const resetPoster = () => {
     setPoster(createDefaultPosterState());
   };
@@ -45,6 +53,7 @@ export function usePosterState() {
     setPoster,
     updatePoster,
     applyTemplate,
+    applyQuickExample,
     resetPoster,
   };
 }

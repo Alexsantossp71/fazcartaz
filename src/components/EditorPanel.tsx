@@ -1,14 +1,15 @@
 import type { ChangeEvent } from 'react';
-import { formats } from '../data/templates';
+import { formats, quickExamples } from '../data/templates';
 import type { PosterState } from '../types/poster';
 
 interface EditorPanelProps {
   poster: PosterState;
   onChange: <K extends keyof PosterState>(key: K, value: PosterState[K]) => void;
+  onApplyExample: (exampleId: string) => void;
   onReset: () => void;
 }
 
-export function EditorPanel({ poster, onChange, onReset }: EditorPanelProps) {
+export function EditorPanel({ poster, onChange, onApplyExample, onReset }: EditorPanelProps) {
   const handleImage = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -27,6 +28,21 @@ export function EditorPanel({ poster, onChange, onReset }: EditorPanelProps) {
       <div className="panel__header">
         <span className="eyebrow">Passo 2</span>
         <h2 id="editor-title">Personalize o cartaz</h2>
+      </div>
+
+      <div className="quick-examples" aria-label="Textos prontos">
+        <div className="quick-examples__header">
+          <strong>Textos rápidos</strong>
+          <small>Clique para preencher título, chamada e rodapé.</small>
+        </div>
+        <div className="quick-examples__grid">
+          {quickExamples.map((example) => (
+            <button key={example.id} type="button" onClick={() => onApplyExample(example.id)}>
+              <strong>{example.name}</strong>
+              <small>{example.description}</small>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="field-group">

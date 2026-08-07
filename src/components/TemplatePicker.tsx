@@ -20,11 +20,13 @@ export function TemplatePicker({ selectedTemplateId, onSelect }: TemplatePickerP
             key={template.id}
             type="button"
             onClick={() => onSelect(template.id)}
+            title={template.description}
           >
             <span className="template-card__icon" aria-hidden="true">{template.icon}</span>
             <span>
               <strong>{template.name}</strong>
               <small>{template.category}</small>
+              <em>{template.description}</em>
             </span>
           </button>
         ))}
