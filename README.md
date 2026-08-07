@@ -1,21 +1,86 @@
 # 🖼️ FazCartaz — Gerador de Cartazes
 
-> Projeto em desenvolvimento: ferramenta para criação de cartazes.
+> MVP funcional para criar cartazes rápidos para promoções, eventos, avisos e redes sociais.
 
-## 📌 Sobre
+O **FazCartaz** é uma ferramenta web simples para quem precisa criar um cartaz bonito em poucos cliques, sem depender de editores complexos.
 
-O **FazCartaz** é um projeto para gerar cartazes de forma simples e rápida — em desenvolvimento. Este repositório foi criado para guardar o projeto; o conteúdo será adicionado aqui conforme o desenvolvimento avance.
+## ✨ Funcionalidades do MVP
 
-## 🚧 Roadmap (planejado)
+- ✅ 4 modelos iniciais:
+  - Promoção de Mercado
+  - Evento / Aniversário
+  - Aviso / Comunicado
+  - Card para Rede Social
+- ✅ Edição de título, descrição, selo/data, preço/chamada e rodapé
+- ✅ Escolha de cores de fundo, destaque e texto
+- ✅ Upload opcional de imagem
+- ✅ Prévia em tempo real
+- ✅ Formatos de saída:
+  - Post quadrado — 1080x1080
+  - Story/Status — 1080x1920
+  - A4 vertical — 794x1123
+- ✅ Exportação em PNG
+- ✅ Salvamento automático do rascunho no navegador via `localStorage`
 
-- [ ] Criar o layout do editor de cartazes
-- [ ] Templates prontos (aniversário, promoções, avisos)
-- [ ] Exportação em imagem/PDF
+## 🛠️ Tecnologias
+
+- React
+- TypeScript
+- Vite
+- CSS moderno
+- Canvas API para exportação PNG
+
+## 🚀 Como executar localmente
+
+```bash
+# Instale as dependências
+npm install
+
+# Rode em modo desenvolvimento
+npm run dev
+
+# Gere a versão de produção
+npm run build
+```
+
+Depois de iniciar o servidor de desenvolvimento, acesse o endereço informado pelo Vite no navegador.
+
+## 📁 Estrutura principal
+
+```txt
+src/
+├── components/
+│   ├── EditorPanel.tsx
+│   ├── PosterCanvas.tsx
+│   └── TemplatePicker.tsx
+├── data/
+│   └── templates.ts
+├── hooks/
+│   └── usePosterState.ts
+├── types/
+│   └── poster.ts
+├── utils/
+│   └── exportPoster.ts
+├── App.tsx
+├── main.tsx
+└── styles.css
+```
+
+## 🧭 Roadmap
+
+- [x] Criar layout do editor de cartazes
+- [x] Templates prontos iniciais
+- [x] Exportação em imagem PNG
+- [ ] Melhorar a fidelidade visual da exportação
+- [ ] Adicionar mais templates brasileiros
+- [ ] Adicionar exportação em PDF
+- [ ] Criar modo “cartaz em 30 segundos”
+- [ ] Publicar demo online
 
 ## 👤 Autor
 
 **Alexandre Ramos** — [github.com/Alexsantossp71](https://github.com/Alexsantossp71)
 
-## 📄 Status
+## 📄 Licença
 
-Em desenvolvimento (janeiro/2026).
+Este projeto está sob a licença MIT.
