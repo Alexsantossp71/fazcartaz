@@ -1,44 +1,41 @@
 # 🖼️ FazCartaz — Gerador de Cartazes
 
-> MVP funcional para criar cartazes rápidos para promoções, eventos, avisos e redes sociais.
+[![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
+[![Demo](https://img.shields.io/badge/Demo-GitHub%20Pages-2ea44f)](https://alexsantossp71.github.io/fazcartaz/)
+[![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-O **FazCartaz** é uma ferramenta web simples para quem precisa criar um cartaz bonito em poucos cliques, sem depender de editores complexos.
+Crie cartazes bonitos em poucos cliques — promoções, eventos, avisos e posts para redes sociais — sem depender de editores complexos. Escolha um modelo, personalize os textos e as cores e baixe em PNG.
 
 ## 🌐 Demonstração
 
 Acesse: **https://alexsantossp71.github.io/fazcartaz/**
 
-## ✨ Funcionalidades do MVP
+## ✨ Funcionalidades
 
-- ✅ 9 modelos iniciais:
-  - Promoção de Mercado
-  - Oferta da Semana
-  - Produto para WhatsApp
-  - Evento / Aniversário
-  - Festa Junina
-  - Culto / Encontro
-  - Aviso / Comunicado
-  - Aviso Escolar
-  - Card para Rede Social
+- ✅ **9 modelos iniciais**:
+  - Promoção de Mercado · Oferta da Semana · Produto para WhatsApp
+  - Evento / Aniversário · Festa Junina · Culto / Encontro
+  - Aviso / Comunicado · Aviso Escolar · Card para Rede Social
 - ✅ Edição de título, descrição, selo/data, preço/chamada e rodapé
 - ✅ Textos rápidos para preencher cartazes em poucos cliques
 - ✅ Escolha de cores de fundo, destaque e texto
 - ✅ Upload opcional de imagem
 - ✅ Prévia em tempo real
 - ✅ Formatos de saída:
-  - Post quadrado — 1080x1080
-  - Story/Status — 1080x1920
-  - A4 vertical — 794x1123
+  - Post quadrado — 1080×1080 (Instagram, WhatsApp e Facebook)
+  - Story/Status — 1080×1920 (Stories e status do WhatsApp)
+  - A4 vertical — 794×1123 (impressão simples)
 - ✅ Exportação em PNG
 - ✅ Salvamento automático do rascunho no navegador via `localStorage`
 
 ## 🛠️ Tecnologias
 
-- React
-- TypeScript
+- React 19
+- TypeScript (strict)
 - Vite
+- Canvas API (exportação PNG)
 - CSS moderno
-- Canvas API para exportação PNG
 
 ## 🚀 Como executar localmente
 
@@ -51,9 +48,24 @@ npm run dev
 
 # Gere a versão de produção
 npm run build
+
+# Pré-visualize a versão de produção
+npm run preview
 ```
 
 Depois de iniciar o servidor de desenvolvimento, acesse o endereço informado pelo Vite no navegador.
+
+## 🚢 Deploy
+
+O site é publicado no **GitHub Pages** a partir da pasta `docs/` da branch `main`.
+
+Para atualizar o site após alterações:
+
+```bash
+npm run build:pages      # gera a pasta docs/ com o build
+git add docs && git commit -m "build: atualiza site"
+git push origin main
+```
 
 ## 📁 Estrutura principal
 
@@ -78,14 +90,15 @@ src/
 
 ## 🧭 Roadmap
 
-- [x] Criar layout do editor de cartazes
+- [x] Editor de cartazes
 - [x] Templates prontos iniciais
 - [x] Exportação em imagem PNG
+- [x] Demo publicada no GitHub Pages
+- [ ] Deploy automático via GitHub Actions (CI)
 - [ ] Melhorar a fidelidade visual da exportação
 - [ ] Adicionar mais templates brasileiros
 - [ ] Adicionar exportação em PDF
-- [ ] Criar modo “cartaz em 30 segundos”
-- [ ] Publicar demo online
+- [ ] Criar modo "cartaz em 30 segundos"
 
 ## 👤 Autor
 
