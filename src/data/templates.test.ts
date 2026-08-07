@@ -1,3 +1,4 @@
+import type { PosterState } from '../types/poster';
 import { describe, it, expect } from 'vitest';
 import {
   formats,
@@ -72,7 +73,7 @@ describe('getTemplate / getQuickExample / getFormat', () => {
   });
 
   it('cai no formato quadrado quando o id não existe', () => {
-    expect(getFormat('nao-existe').id).toBe('square');
+    expect(getFormat('nao-existe' as PosterState['formatId']).id).toBe('square');
   });
 });
 
