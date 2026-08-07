@@ -18,6 +18,8 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci
+      - name: Testes (Vitest)
+        run: npm test
       - name: Build (TypeScript + Vite)
         run: npm run build
       - name: Salvar artefato de build
