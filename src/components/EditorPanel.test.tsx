@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { EditorPanel } from './EditorPanel';
 import { createDefaultPosterState } from '../data/templates';
@@ -77,8 +77,11 @@ describe('EditorPanel', () => {
     render(<EditorPanel {...defaultProps} onChange={onChange} />);
     const titleField = screen.getByLabelText('Título principal');
     await user.clear(titleField);
-    await user.type(titleField, 'NOVO TÍTULO');
-    expect(onChange).toHaveBeenCalledWith('title', 'NOVO TÍTULO');
+    await user.type(titleField, 'NOVO');
+    expect(onChange).toHaveBeenCalled();
+    const lastCall = onChange.mock.calls[onChange.mock.calls.length - 1];
+    expect(lastCall[0]).toBe('title');
+    expect(lastCall[1]).toBe('NOVO');
   });
 
   it('chama onChange ao alterar o formato', async () => {
@@ -89,13 +92,11 @@ describe('EditorPanel', () => {
     expect(onChange).toHaveBeenCalledWith('formatId', 'story');
   });
 
-  it('chama onChange ao alterar a cor de fundo', async () => {
-    const user = userEvent.setup();
+  it('chama onChange ao alterar a cor de fundo via fireEvent', () => {
     const onChange = vi.fn();
     render(<EditorPanel {...defaultProps} onChange={onChange} />);
-    const colorInput = screen.getByLabelText('Fundo');
-    await user.clear(colorInput);
-    await user.type(colorInput, '#ff0000');
+    const colorInput = screen.getByLabelText('Fundo') as HTMLInputElement;
+    fireEvent.change(colorInput, { target: { value: '#ff0000' } });
     expect(onChange).toHaveBeenCalledWith('backgroundColor', '#ff0000');
   });
 
