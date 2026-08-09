@@ -1,23 +1,15 @@
 import { describe, it, expect } from 'vitest';
 
-// Como exportPoster.ts usa APIs de navegador (Canvas, Image, document),
-// testamos apenas as funções puras internas re-implementadas para verificação.
-// As funções de renderização são validadas indiretamente pelos testes de integração (App.test.tsx).
-
-describe('funções utilitárias de exportação (conceito)', () => {
+describe('funções utilitárias de exportação', () => {
   it('o módulo exportPoster.ts pode ser importado sem erros', async () => {
-    // Verifica que o módulo não tem erros de sintaxe ou dependências quebradas
     const mod = await import('../utils/exportPoster');
     expect(mod).toBeDefined();
     expect(typeof mod.exportPosterAsPng).toBe('function');
   });
 
-  it('exportPosterAsPng é uma função assíncrona', async () => {
+  it('exportPosterAsPng recebe 3 argumentos', async () => {
     const mod = await import('../utils/exportPoster');
-    const fn = mod.exportPosterAsPng;
-    // Funções async retornam Promise
-    const result = fn.length; // número de argumentos esperados
-    expect(result).toBe(3); // poster, template, format
+    expect(mod.exportPosterAsPng.length).toBe(3);
   });
 });
 

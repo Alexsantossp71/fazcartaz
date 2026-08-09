@@ -7,16 +7,16 @@ describe('PosterCanvas', () => {
   const poster = createDefaultPosterState();
   const template = getTemplate(poster.templateId);
 
-  it('renderiza a prévia do cartaz', () => {
+  it('renderiza a prévia do cartaz com role article', () => {
     render(<PosterCanvas poster={poster} template={template} />);
-    expect(screen.getByArticle('Prévia do cartaz')).toBeInTheDocument();
+    expect(screen.getByRole('article', { name: 'Prévia do cartaz' })).toBeInTheDocument();
   });
 
   it('mostra o nome e as dimensões do formato', () => {
     render(<PosterCanvas poster={poster} template={template} />);
     const format = getFormat(poster.formatId);
     expect(screen.getByText(format.name)).toBeInTheDocument();
-    expect(screen.getByText(`${format.width} × ${format.height}px`)).toBeInTheDocument();
+    expect(screen.getByText(`${format.width} \u00d7 ${format.height}px`)).toBeInTheDocument();
   });
 
   it('mostra o badge "Prévia em tempo real"', () => {
@@ -47,7 +47,9 @@ describe('PosterCanvas', () => {
 
   it('renderiza o ícone do template quando não há imagem', () => {
     const { container } = render(<PosterCanvas poster={poster} template={template} />);
-    expect(container.querySelector('[aria-hidden="true"]')).toHaveTextContent(template.icon);
+    const iconEls = container.querySelectorAll('[aria-hidden="true"]');
+    const hasIcon = Array.from(iconEls).some(el => el.textContent === template.icon);
+    expect(hasIcon).toBe(true);
   });
 
   it('renderiza o selo/highlight', () => {
@@ -59,14 +61,14 @@ describe('PosterCanvas', () => {
     const storyPoster = { ...poster, formatId: 'story' as const };
     render(<PosterCanvas poster={storyPoster} template={template} />);
     const format = getFormat('story');
-    expect(screen.getByText(`${format.width} × ${format.height}px`)).toBeInTheDocument();
+    expect(screen.getByText(`${format.width} \u00d7 ${format.height}px`)).toBeInTheDocument();
   });
 
   it('atualiza ao trocar o formato para a4', () => {
     const a4Poster = { ...poster, formatId: 'a4' as const };
     render(<PosterCanvas poster={a4Poster} template={template} />);
     const format = getFormat('a4');
-    expect(screen.getByText(`${format.width} × ${format.height}px`)).toBeInTheDocument();
+    expect(screen.getByText(`${format.width} \u00d7 ${format.height}px`)).toBeInTheDocument();
   });
 
   it('renderiza o preço/chamada do cartaz', () => {

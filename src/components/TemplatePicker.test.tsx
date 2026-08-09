@@ -27,12 +27,21 @@ describe('TemplatePicker', () => {
     expect(buttons).toHaveLength(9);
   });
 
-  it('mostra o nome e a categoria de cada modelo', () => {
+  it('mostra o nome de cada modelo', () => {
     render(<TemplatePicker {...defaultProps} />);
     expect(screen.getByText('Promoção de Mercado')).toBeInTheDocument();
-    expect(screen.getByText('Comércio')).toBeInTheDocument();
     expect(screen.getByText('Card para Rede Social')).toBeInTheDocument();
+    expect(screen.getByText('Festa Junina')).toBeInTheDocument();
+    expect(screen.getByText('Aviso / Comunicado')).toBeInTheDocument();
+  });
+
+  it('mostra categorias nos modelos', () => {
+    render(<TemplatePicker {...defaultProps} />);
+    // "Comércio" aparece em 2 modelos, usar getAllByText
+    const comercioItems = screen.getAllByText('Comércio');
+    expect(comercioItems.length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('Redes sociais')).toBeInTheDocument();
+    expect(screen.getByText('Comunidade')).toBeInTheDocument();
   });
 
   it('marca o modelo selecionado como ativo', () => {
