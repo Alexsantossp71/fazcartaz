@@ -60,8 +60,8 @@ describe('TemplatePicker', () => {
   });
 
   it('os ícones dos modelos estão presentes com aria-hidden', () => {
-    render(<TemplatePicker {...defaultProps} />);
-    const icons = container.querySelectorAll('[aria-hidden="true"]');
-    expect(icons.length).toBeGreaterThanOrEqual(9);
+    const { container } = render(<TemplatePicker {...defaultProps} />);
+    const icons = container.querySelectorAll('.template-card__icon[aria-hidden="true"]');
+    expect(icons.length).toBe(9);
   });
 });
