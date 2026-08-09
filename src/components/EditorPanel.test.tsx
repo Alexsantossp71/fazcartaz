@@ -93,7 +93,9 @@ describe('EditorPanel', () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(<EditorPanel {...defaultProps} onChange={onChange} />);
-    await user.upload(screen.getByLabelText('Fundo'), createColorFile('#ff0000'));
+    const colorInput = screen.getByLabelText('Fundo');
+    await user.clear(colorInput);
+    await user.type(colorInput, '#ff0000');
     expect(onChange).toHaveBeenCalledWith('backgroundColor', '#ff0000');
   });
 
