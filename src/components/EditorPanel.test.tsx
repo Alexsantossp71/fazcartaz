@@ -71,17 +71,12 @@ describe('EditorPanel', () => {
     expect(screen.getByLabelText('Texto')).toHaveValue(defaultProps.poster.textColor);
   });
 
-  it('chama onChange ao editar o título', async () => {
-    const user = userEvent.setup();
+  it('chama onChange ao editar o título via fireEvent', () => {
     const onChange = vi.fn();
     render(<EditorPanel {...defaultProps} onChange={onChange} />);
     const titleField = screen.getByLabelText('Título principal');
-    await user.clear(titleField);
-    await user.type(titleField, 'NOVO');
-    expect(onChange).toHaveBeenCalled();
-    const lastCall = onChange.mock.calls[onChange.mock.calls.length - 1];
-    expect(lastCall[0]).toBe('title');
-    expect(lastCall[1]).toBe('NOVO');
+    fireEvent.change(titleField, { target: { value: 'NOVO TÍTULO' } });
+    expect(onChange).toHaveBeenCalledWith('title', 'NOVO TÍTULO');
   });
 
   it('chama onChange ao alterar o formato', async () => {
