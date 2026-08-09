@@ -37,11 +37,11 @@ describe('TemplatePicker', () => {
 
   it('mostra categorias nos modelos', () => {
     render(<TemplatePicker {...defaultProps} />);
-    // "Comércio" aparece em 2 modelos, usar getAllByText
     const comercioItems = screen.getAllByText('Comércio');
     expect(comercioItems.length).toBeGreaterThanOrEqual(2);
+    const comunidadeItems = screen.getAllByText('Comunidade');
+    expect(comunidadeItems.length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('Redes sociais')).toBeInTheDocument();
-    expect(screen.getByText('Comunidade')).toBeInTheDocument();
   });
 
   it('marca o modelo selecionado como ativo', () => {
